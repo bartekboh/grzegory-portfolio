@@ -778,13 +778,17 @@
 
     @media (max-width: 600px) {
       section { padding: 4.5rem 5vw; }
+      .hero-content { padding: 0 6vw 5rem; }
+      .eyebrow { flex-wrap: wrap; row-gap: .5rem; }
       .projects-grid { grid-template-columns: 1fr; }
       .p-card:nth-child(n) { grid-column: 1; grid-row: auto; }
+      .c-cta { opacity: 1; }
       .services-grid { grid-template-columns: 1fr; }
       .about-stats { grid-template-columns: 1fr 1fr; }
       footer { flex-direction: column; text-align: center; }
       .modal-hero { height: 200px; }
       .modal-facts { grid-template-columns: 1fr 1fr; }
+      .modal-body { padding: 1.5rem; }
     }
   </style>
 </head>
@@ -884,7 +888,7 @@
 
       <!-- Card 2 -->
       <article class="p-card reveal" data-project="1" data-delay="2">
-        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1520095972714-909e91b038e5?w=900&auto=format&fit=crop&q=80')"></div>
+        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=900&auto=format&fit=crop&q=80')"></div>
         <div class="c-overlay"></div>
         <div class="c-shine"></div>
         <div class="c-body">
@@ -1129,7 +1133,7 @@
       cat:   'Modernizacja · Teatr',
       title: 'Teatr Muzyczny ROMA',
       sub:   'Modernizacja i renowacja wnętrz · Warszawa',
-      img:   'https://images.unsplash.com/photo-1520095972714-909e91b038e5?w=1400&auto=format&fit=crop&q=80',
+      img:   'https://images.unsplash.com/photo-1574267432553-4b4628081c31?w=1400&auto=format&fit=crop&q=80',
       desc:  'Kompleksowa modernizacja wnętrz jednego z najbardziej rozpoznawalnych i najważniejszych teatrów muzycznych w Polsce. Teatr ROMA przy ul. Nowogrodzkiej 49 to ikona warszawskiej sceny muzycznej z widownią na 999 miejsc i bogatą historią.\n\nPracownia opracowała pełną dokumentację projektową obejmującą renowację sali głównej, modernizację foyer, barów, strefy wejściowej oraz sanitariatów. Projekt uwzględniał rygorystyczne wymogi przeciwpożarowe oraz pełną adaptację dla osób z niepełnosprawnościami — bez uszczerbku dla historycznego charakteru obiektu.\n\nRealizacja wymagała szczególnego doświadczenia w zakresie pracy z obiektami o dużej wartości kulturowej, podlegającymi przepisom konserwatorskim. Teatr ROMA jest najczęstszym partnerem pracowni w postępowaniach przetargowych, co świadczy o zaufaniu i wysokiej ocenie jakości świadczonych usług projektowych.',
       facts: [
         { l: 'Projekt',           v: '2014' },
