@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Jarosław Grzegory | Grzegory i Partnerzy Architekci</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet">
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --bg:        #F4F1EB;
+      --bg-alt:    #EDE9E1;
+      --dark:      #17150F;
+      --dark2:     #252017;
+      --dark3:     #38332A;
+      --gold:      #C4914C;
+      --gold-l:    #D4A96C;
+      --gold-dim:  rgba(196,145,76,.18);
+      --text:      #1C1912;
+      --muted:     #7A776F;
+      --line:      #DDDAD2;
+      --white:     #FDFCF8;
+      --serif:     'Cormorant Garamond', Georgia, serif;
+      --sans:      'Inter', system-ui, sans-serif;
+      --ease:      cubic-bezier(.25,.46,.45,.94);
+    }
+
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: var(--sans);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+    }
+
+    /* ─────────── SCROLLBAR ─────────── */
+    ::-webkit-scrollbar { width: 6px; }
+    ::-webkit-scrollbar-track { background: var(--dark); }
+    ::-webkit-scrollbar-thumb { background: var(--dark3); border-radius: 3px; }
+
+    /* ─────────── NAV ─────────── */
+    #nav {
+      position: fixed;
+      inset: 0 0 auto;
+      z-index: 90;
+      padding: 1.6rem 5vw;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      transition: background .45s var(--ease), box-shadow .45s;
+    }
+    #nav.solid {
+      background: rgba(23,21,15,.96);
+      backdrop-filter: blur(14px);
+      box-shadow: 0 1px 0 rgba(255,255,255,.06);
+    }
+
+    .nav-logo {
+      font-family: var(--serif);
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: #fff;
+      text-decoration: none;
+      letter-spacing: .06em;
+      display: flex;
+      align-items: center;
+      gap: .35rem;
+    }
+    .nav-logo-amp { color: var(--gold-l); }
+
+    .nav-links {
+      display: flex;
+      gap: 2.5rem;
+      list-style: none;
+    }
+    .nav-links a {
+      color: rgba(255,255,255,.65);
+      text-decoration: none;
+      font-size: .72rem;
+      font-weight: 400;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      transition: color .2s;
+    }
+    .nav-links a:hover { color: var(--gold-l); }
+
+    /* hamburger */
+    .nav-burger {
+      display: none;
+      flex-direction: column;
+      gap: 5px;
+      cursor: pointer;
+      padding: 6px;
+    }
+    .nav-burger span {
+      display: block;
+      width: 24px;
+      height: 1.5px;
+      background: rgba(255,255,255,.7);
+      transition: transform .3s, opacity .3s;
+    }
+    .nav-burger.open span:nth-child(1) { transform: translateY(6.5px) rotate(45deg); }
+    .nav-burger.open span:nth-child(2) { opacity: 0; }
+    .nav-burger.open span:nth-child(3) { transform: translateY(-6.5px) rotate(-45deg); }
+
+    .nav-mobile {
+      display: none;
+      position: fixed;
+      inset: 0;
+      background: rgba(23,21,15,.98);
+      z-index: 89;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      gap: 2.5rem;
+    }
+    .nav-mobile.open { display: flex; }
+    .nav-mobile a {
+      font-family: var(--serif);
+      font-size: 2.5rem;
+      color: rgba(255,255,255,.8);
+      text-decoration: none;
+      letter-spacing: .04em;
+      transition: color .2s;
+    }
+    .nav-mobile a:hover { color: var(--gold-l); }
+
+    /* ─────────── HERO ─────────── */
+    #hero {
+      position: relative;
+      height: 100vh;
+      min-height: 640px;
+      display: flex;
+      align-items: flex-end;
+      overflow: hidden;
+      background:
+        linear-gradient(180deg, rgba(23,21,15,.25) 0%, rgba(23,21,15,.88) 100%),
+        url('https://images.unsplash.com/photo-1487958449943-2429e8be8625?w=1920&auto=format&fit=crop&q=80') center / cover fixed;
+    }
+
+    /* architectural grid overlay */
+    .hero-grid {
+      position: absolute;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(196,145,76,.035) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(196,145,76,.035) 1px, transparent 1px);
+      background-size: 64px 64px;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      position: relative;
+      z-index: 1;
+      padding: 0 5vw 8rem;
+      max-width: 860px;
+    }
+
+    .eyebrow {
+      font-size: .68rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+    }
+    .eyebrow::before {
+      content: '';
+      display: block;
+      width: 36px;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .hero-name {
+      font-family: var(--serif);
+      font-size: clamp(3.2rem, 8vw, 7rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.02;
+      margin-bottom: 1.6rem;
+    }
+    .hero-name em {
+      font-style: italic;
+      color: var(--gold-l);
+    }
+
+    .hero-sub {
+      font-size: .9rem;
+      color: rgba(255,255,255,.5);
+      max-width: 420px;
+      font-weight: 300;
+      line-height: 1.9;
+    }
+
+    .hero-scroll {
+      position: absolute;
+      bottom: 2.5rem;
+      right: 5vw;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: .6rem;
+      color: rgba(255,255,255,.3);
+      font-size: .6rem;
+      letter-spacing: .18em;
+      text-transform: uppercase;
+      animation: bob 2.4s ease-in-out infinite;
+    }
+    .hero-scroll::after {
+      content: '';
+      width: 1px;
+      height: 44px;
+      background: linear-gradient(180deg, rgba(255,255,255,.35), transparent);
+    }
+    @keyframes bob {
+      0%,100% { transform: translateY(0); }
+      50%      { transform: translateY(7px); }
+    }
+
+    /* ─────────── SECTION BASE ─────────── */
+    section { padding: 7.5rem 5vw; }
+
+    .section-eyebrow {
+      font-size: .65rem;
+      letter-spacing: .22em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 1rem;
+      display: flex;
+      align-items: center;
+      gap: .9rem;
+    }
+    .section-eyebrow::before {
+      content: '';
+      display: block;
+      width: 28px;
+      height: 1px;
+      background: currentColor;
+      flex-shrink: 0;
+    }
+
+    .section-title {
+      font-family: var(--serif);
+      font-size: clamp(2.1rem, 4.5vw, 3.4rem);
+      font-weight: 400;
+      line-height: 1.12;
+    }
+
+    /* ─────────── ABOUT ─────────── */
+    #o-pracowni { background: var(--white); }
+
+    .about-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+
+    .about-left .section-title { margin-bottom: 2.5rem; }
+
+    .about-left p {
+      font-size: .95rem;
+      color: var(--muted);
+      line-height: 1.95;
+      margin-bottom: 1.2rem;
+    }
+    .about-left p:last-child { margin-bottom: 0; }
+
+    .about-stats {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 0;
+    }
+    .stat {
+      padding: 2.2rem 1.5rem;
+      border-top: 1px solid var(--line);
+      border-right: 1px solid var(--line);
+      transition: background .3s;
+    }
+    .stat:nth-child(even) { border-right: none; }
+    .stat:nth-child(n+3) { border-top: 1px solid var(--line); }
+    .stat:hover { background: var(--bg); }
+
+    .stat-num {
+      font-family: var(--serif);
+      font-size: 3.2rem;
+      font-weight: 300;
+      color: var(--text);
+      line-height: 1;
+      margin-bottom: .5rem;
+    }
+    .stat-num sup { font-size: 1.4rem; }
+    .stat-label {
+      font-size: .72rem;
+      text-transform: uppercase;
+      letter-spacing: .1em;
+      color: var(--muted);
+    }
+
+    /* divider */
+    .divider {
+      max-width: 1200px;
+      margin: 0 auto;
+      height: 1px;
+      background: var(--line);
+    }
+
+    /* ─────────── PROJECTS ─────────── */
+    #projekty { background: var(--bg); padding-bottom: 10rem; }
+
+    .projects-header {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+    }
+    .projects-header .section-title { margin-top: .8rem; }
+
+    .projects-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(12, 1fr);
+      grid-template-rows: auto auto;
+      gap: 1.2rem;
+    }
+
+    /* card layout: first card wide */
+    .p-card:nth-child(1) { grid-column: 1 / 8; grid-row: 1; }
+    .p-card:nth-child(2) { grid-column: 8 / 13; grid-row: 1; }
+    .p-card:nth-child(3) { grid-column: 1 / 5; grid-row: 2; }
+    .p-card:nth-child(4) { grid-column: 5 / 9; grid-row: 2; }
+    .p-card:nth-child(5) { grid-column: 9 / 13; grid-row: 2; }
+
+    .p-card {
+      position: relative;
+      cursor: pointer;
+      border-radius: 2px;
+      overflow: hidden;
+      min-height: 380px;
+      background: var(--dark2);
+      transition: transform .5s var(--ease), box-shadow .5s;
+    }
+    .p-card:nth-child(1) { min-height: 500px; }
+    .p-card:hover { transform: translateY(-5px); box-shadow: 0 24px 48px rgba(0,0,0,.22); }
+    .p-card:hover .c-img { transform: scale(1.06); }
+    .p-card:hover .c-shine { opacity: 1; }
+
+    .c-img {
+      position: absolute;
+      inset: 0;
+      background-size: cover;
+      background-position: center;
+      transition: transform .7s var(--ease);
+    }
+    .c-overlay {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(
+        155deg,
+        rgba(23,21,15,.08) 0%,
+        rgba(23,21,15,.72) 55%,
+        rgba(23,21,15,.95) 100%
+      );
+    }
+    /* subtle gold shine on hover */
+    .c-shine {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(135deg, rgba(196,145,76,.12) 0%, transparent 60%);
+      opacity: 0;
+      transition: opacity .4s;
+    }
+
+    .c-body {
+      position: absolute;
+      bottom: 0; left: 0; right: 0;
+      padding: 2rem 2rem 2.2rem;
+      z-index: 1;
+    }
+    .c-cat {
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold-l);
+      margin-bottom: .8rem;
+    }
+    .c-title {
+      font-family: var(--serif);
+      font-size: 1.7rem;
+      font-weight: 400;
+      color: #fff;
+      line-height: 1.18;
+      margin-bottom: .6rem;
+    }
+    .p-card:nth-child(1) .c-title { font-size: 2.2rem; }
+    .c-meta {
+      font-size: .72rem;
+      color: rgba(255,255,255,.45);
+      display: flex;
+      gap: 1.2rem;
+    }
+
+    /* hover CTA */
+    .c-cta {
+      position: absolute;
+      top: 1.4rem; right: 1.4rem;
+      background: rgba(196,145,76,.15);
+      border: 1px solid rgba(196,145,76,.4);
+      color: var(--gold-l);
+      font-size: .62rem;
+      letter-spacing: .14em;
+      text-transform: uppercase;
+      padding: .55rem 1.1rem;
+      opacity: 0;
+      transition: opacity .3s, background .2s;
+      pointer-events: none;
+    }
+    .p-card:hover .c-cta { opacity: 1; }
+
+    /* ─────────── MODAL ─────────── */
+    #backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(17,14,9,.88);
+      backdrop-filter: blur(6px);
+      z-index: 200;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      padding: 2rem;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity .4s var(--ease);
+    }
+    #backdrop.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--white);
+      max-width: 920px;
+      width: 100%;
+      max-height: 90vh;
+      overflow-y: auto;
+      border-radius: 2px;
+      position: relative;
+      transform: translateY(28px) scale(.97);
+      transition: transform .45s var(--ease);
+      scrollbar-width: thin;
+    }
+    #backdrop.open .modal { transform: none; }
+
+    .modal-hero {
+      position: relative;
+      height: 340px;
+      overflow: hidden;
+    }
+    .modal-img {
+      width: 100%;
+      height: 100%;
+      background-size: cover;
+      background-position: center;
+      transition: transform .6s var(--ease);
+    }
+    .modal:hover .modal-img { transform: scale(1.03); }
+    .modal-img-veil {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(180deg, transparent 40%, rgba(23,21,15,.5) 100%);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1.2rem; right: 1.2rem;
+      width: 38px; height: 38px;
+      border-radius: 50%;
+      background: rgba(23,21,15,.55);
+      border: 1px solid rgba(255,255,255,.2);
+      color: #fff;
+      font-size: 1.1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background .2s, transform .2s;
+      z-index: 10;
+    }
+    .modal-close:hover { background: rgba(23,21,15,.9); transform: scale(1.08); }
+
+    .modal-body { padding: 2.8rem 3rem 3rem; }
+
+    .modal-eyebrow {
+      font-size: .63rem;
+      letter-spacing: .2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: .9rem;
+    }
+    .modal-title {
+      font-family: var(--serif);
+      font-size: clamp(1.8rem, 4vw, 2.8rem);
+      font-weight: 400;
+      line-height: 1.1;
+      margin-bottom: .6rem;
+    }
+    .modal-subtitle {
+      font-size: .88rem;
+      color: var(--muted);
+      margin-bottom: 2rem;
+    }
+
+    .modal-desc {
+      font-size: .92rem;
+      color: var(--muted);
+      line-height: 1.95;
+      border-top: 1px solid var(--line);
+      padding-top: 1.8rem;
+      margin-bottom: 2.4rem;
+    }
+
+    .modal-facts {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1.2rem;
+    }
+    .fact {
+      border-top: 2px solid var(--gold);
+      padding-top: .9rem;
+    }
+    .fact-label {
+      font-size: .62rem;
+      letter-spacing: .13em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: .45rem;
+    }
+    .fact-value {
+      font-family: var(--serif);
+      font-size: 1.3rem;
+      font-weight: 400;
+      color: var(--text);
+      line-height: 1.25;
+    }
+
+    /* ─────────── SERVICES ─────────── */
+    #specjalizacje { background: var(--dark); }
+
+    .services-header {
+      max-width: 1200px;
+      margin: 0 auto 3.5rem;
+    }
+    .services-header .section-eyebrow { color: var(--gold-l); }
+    .services-header .section-title { color: #fff; margin-top: .8rem; }
+
+    .services-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--dark3);
+    }
+    .svc {
+      padding: 2.4rem 2.2rem;
+      border: 1px solid var(--dark3);
+      transition: background .3s;
+      position: relative;
+      overflow: hidden;
+    }
+    .svc::before {
+      content: '';
+      position: absolute;
+      inset: 0 0 auto;
+      height: 2px;
+      background: var(--gold);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: transform .4s var(--ease);
+    }
+    .svc:hover::before { transform: scaleX(1); }
+    .svc:hover { background: var(--dark2); }
+
+    .svc-icon {
+      width: 36px; height: 36px;
+      color: var(--gold);
+      margin-bottom: 1.4rem;
+      stroke-width: 1.2;
+    }
+    .svc-title {
+      font-family: var(--serif);
+      font-size: 1.25rem;
+      font-weight: 400;
+      color: #fff;
+      margin-bottom: .7rem;
+    }
+    .svc-desc {
+      font-size: .83rem;
+      color: rgba(255,255,255,.4);
+      line-height: 1.85;
+    }
+
+    /* ─────────── TIMELINE ─────────── */
+    #historia { background: var(--bg-alt); }
+
+    .history-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 280px 1fr;
+      gap: 6rem;
+      align-items: start;
+    }
+    .history-left {
+      position: sticky;
+      top: 8rem;
+    }
+    .history-left .section-title { margin-top: .8rem; }
+
+    .timeline { list-style: none; }
+    .tl-item {
+      display: grid;
+      grid-template-columns: 72px 1fr;
+      gap: 1.4rem;
+      padding: 2rem 0;
+      border-bottom: 1px solid var(--line);
+      align-items: start;
+    }
+    .tl-item:first-child { border-top: 1px solid var(--line); }
+
+    .tl-year {
+      font-family: var(--serif);
+      font-size: 1.9rem;
+      font-weight: 300;
+      color: var(--muted);
+      line-height: 1;
+      padding-top: .15rem;
+    }
+    .tl-title {
+      font-size: .95rem;
+      font-weight: 500;
+      margin-bottom: .3rem;
+      color: var(--text);
+    }
+    .tl-desc {
+      font-size: .83rem;
+      color: var(--muted);
+      line-height: 1.75;
+    }
+
+    /* gold dot */
+    .tl-item:hover .tl-year { color: var(--gold); transition: color .3s; }
+
+    /* ─────────── CONTACT ─────────── */
+    #kontakt { background: var(--dark); }
+
+    .contact-wrap {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 7rem;
+      align-items: start;
+    }
+
+    .contact-title {
+      font-family: var(--serif);
+      font-size: clamp(2.4rem, 5vw, 4.2rem);
+      font-weight: 300;
+      color: #fff;
+      line-height: 1.08;
+      margin-bottom: 1.6rem;
+    }
+    .contact-title em { font-style: italic; color: var(--gold-l); }
+    .contact-lead {
+      font-size: .88rem;
+      color: rgba(255,255,255,.4);
+      line-height: 1.85;
+      max-width: 380px;
+    }
+
+    .contact-details { padding-top: .5rem; }
+    .cd {
+      display: flex;
+      flex-direction: column;
+      gap: .4rem;
+      padding: 1.6rem 0;
+      border-bottom: 1px solid var(--dark3);
+    }
+    .cd:first-child { border-top: 1px solid var(--dark3); }
+    .cd-label {
+      font-size: .62rem;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+    .cd-value {
+      font-family: var(--serif);
+      font-size: 1.18rem;
+      color: rgba(255,255,255,.85);
+      line-height: 1.4;
+    }
+    .cd-value a { color: inherit; text-decoration: none; transition: color .2s; }
+    .cd-value a:hover { color: var(--gold-l); }
+
+    /* ─────────── FOOTER ─────────── */
+    footer {
+      background: rgba(0,0,0,.35);
+      background-color: var(--dark);
+      border-top: 1px solid var(--dark3);
+      padding: 2rem 5vw;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+    }
+    .footer-brand {
+      font-family: var(--serif);
+      font-size: .95rem;
+      color: rgba(255,255,255,.35);
+    }
+    .footer-copy {
+      font-size: .72rem;
+      color: rgba(255,255,255,.2);
+    }
+
+    /* ─────────── ANIMATIONS ─────────── */
+    .reveal {
+      opacity: 0;
+      transform: translateY(28px);
+      transition: opacity .75s var(--ease), transform .75s var(--ease);
+    }
+    .reveal.in { opacity: 1; transform: none; }
+    .reveal[data-delay="1"] { transition-delay: .1s; }
+    .reveal[data-delay="2"] { transition-delay: .2s; }
+    .reveal[data-delay="3"] { transition-delay: .3s; }
+    .reveal[data-delay="4"] { transition-delay: .4s; }
+    .reveal[data-delay="5"] { transition-delay: .5s; }
+
+    /* ─────────── RESPONSIVE ─────────── */
+    @media (max-width: 1100px) {
+      .p-card:nth-child(1) { grid-column: 1 / 7; }
+      .p-card:nth-child(2) { grid-column: 7 / 13; }
+      .p-card:nth-child(3) { grid-column: 1 / 5; }
+      .p-card:nth-child(4) { grid-column: 5 / 9; }
+      .p-card:nth-child(5) { grid-column: 9 / 13; }
+    }
+
+    @media (max-width: 900px) {
+      section { padding: 5.5rem 5vw; }
+      .about-wrap, .contact-wrap { grid-template-columns: 1fr; gap: 4rem; }
+      .history-wrap { grid-template-columns: 1fr; gap: 3rem; }
+      .history-left { position: static; }
+      .services-grid { grid-template-columns: 1fr 1fr; }
+      .projects-grid {
+        grid-template-columns: 1fr 1fr;
+        grid-template-rows: auto auto auto;
+      }
+      .p-card:nth-child(1) { grid-column: 1 / 3; grid-row: 1; }
+      .p-card:nth-child(2) { grid-column: 1 / 2; grid-row: 2; }
+      .p-card:nth-child(3) { grid-column: 2 / 3; grid-row: 2; }
+      .p-card:nth-child(4) { grid-column: 1 / 2; grid-row: 3; }
+      .p-card:nth-child(5) { grid-column: 2 / 3; grid-row: 3; }
+      .nav-links { display: none; }
+      .nav-burger { display: flex; }
+      .modal-facts { grid-template-columns: 1fr 1fr; }
+      .modal-body { padding: 2rem; }
+    }
+
+    @media (max-width: 600px) {
+      section { padding: 4.5rem 5vw; }
+      .projects-grid { grid-template-columns: 1fr; }
+      .p-card:nth-child(n) { grid-column: 1; grid-row: auto; }
+      .services-grid { grid-template-columns: 1fr; }
+      .about-stats { grid-template-columns: 1fr 1fr; }
+      footer { flex-direction: column; text-align: center; }
+      .modal-hero { height: 200px; }
+      .modal-facts { grid-template-columns: 1fr 1fr; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════ MOBILE NAV ═══════ -->
+  <div class="nav-mobile" id="navMobile">
+    <a href="#o-pracowni"  onclick="closeMobile()">O pracowni</a>
+    <a href="#projekty"    onclick="closeMobile()">Projekty</a>
+    <a href="#specjalizacje" onclick="closeMobile()">Usługi</a>
+    <a href="#historia"    onclick="closeMobile()">Historia</a>
+    <a href="#kontakt"     onclick="closeMobile()">Kontakt</a>
+  </div>
+
+  <!-- ═══════ NAV ═══════ -->
+  <nav id="nav">
+    <a href="#hero" class="nav-logo">G<span class="nav-logo-amp">&amp;</span>P&nbsp;Architekci</a>
+    <ul class="nav-links">
+      <li><a href="#o-pracowni">O pracowni</a></li>
+      <li><a href="#projekty">Projekty</a></li>
+      <li><a href="#specjalizacje">Usługi</a></li>
+      <li><a href="#historia">Historia</a></li>
+      <li><a href="#kontakt">Kontakt</a></li>
+    </ul>
+    <div class="nav-burger" id="burger" onclick="toggleMobile()" aria-label="Menu">
+      <span></span><span></span><span></span>
+    </div>
+  </nav>
+
+  <!-- ═══════ HERO ═══════ -->
+  <section id="hero">
+    <div class="hero-grid"></div>
+    <div class="hero-content">
+      <p class="eyebrow">Warszawa &nbsp;·&nbsp; Pracownia architektoniczna &nbsp;·&nbsp; od 1999 r.</p>
+      <h1 class="hero-name">
+        Jarosław<br><em>Grzegory</em>
+      </h1>
+      <p class="hero-sub">
+        Architekt z ponad 25-letnim doświadczeniem. Specjalista w dziedzinie rewitalizacji zabytkowych obiektów kultury i architektury użyteczności publicznej.
+      </p>
+    </div>
+    <div class="hero-scroll">Przewiń</div>
+  </section>
+
+  <!-- ═══════ ABOUT ═══════ -->
+  <section id="o-pracowni">
+    <div class="about-wrap">
+      <div class="about-left reveal">
+        <p class="section-eyebrow">O pracowni</p>
+        <h2 class="section-title">Architektura<br>z tradycją<br>i wizją</h2>
+        <p>Pracownia Grzegory i Partnerzy Architekci działa na polskim rynku nieprzerwanie od 1999 roku. Przez ćwierć wieku zrealizowaliśmy projekty, które na trwałe wpisały się w architektoniczny i kulturalny krajobraz Warszawy oraz całej Polski.</p>
+        <p>Specjalizujemy się w kompleksowej obsłudze projektowej — od koncepcji architektonicznej, przez wielobranżową dokumentację budowlaną i wykonawczą, aż po nadzór autorski i ekspertyzy techniczne.</p>
+        <p>Nasze portfolio obejmuje rewitalizacje historycznych budynków, flagowe projekty kulturalne oraz obiekty użyteczności publicznej. Każda realizacja to wynik ścisłej współpracy z inwestorem, głębokiego poszanowania kontekstu historycznego i konsekwentnego dążenia do doskonałości.</p>
+      </div>
+      <div class="about-stats reveal" data-delay="2">
+        <div class="stat">
+          <div class="stat-num">25<sup>+</sup></div>
+          <div class="stat-label">Lat doświadczenia</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">50<sup>+</sup></div>
+          <div class="stat-label">Projektów i realizacji</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">81M</div>
+          <div class="stat-label">PLN — budżet flagowej realizacji</div>
+        </div>
+        <div class="stat">
+          <div class="stat-num">90%</div>
+          <div class="stat-label">Wzrost pow. Muzeum Chopina</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ PROJECTS ═══════ -->
+  <section id="projekty">
+    <div class="projects-header reveal">
+      <p class="section-eyebrow">Realizacje</p>
+      <h2 class="section-title">Wybrane projekty</h2>
+    </div>
+
+    <div class="projects-grid">
+
+      <!-- Card 1 — flagship -->
+      <article class="p-card reveal" data-project="0" data-delay="1">
+        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1473177104440-ffee2f376098?w=1200&auto=format&fit=crop&q=80')"></div>
+        <div class="c-overlay"></div>
+        <div class="c-shine"></div>
+        <div class="c-body">
+          <p class="c-cat">Rewitalizacja &nbsp;·&nbsp; Muzeum</p>
+          <h3 class="c-title">Muzeum Fryderyka<br>Chopina</h3>
+          <p class="c-meta"><span>Warszawa</span><span>2005 – 2010</span></p>
+        </div>
+        <div class="c-cta">Zobacz szczegóły</div>
+      </article>
+
+      <!-- Card 2 -->
+      <article class="p-card reveal" data-project="1" data-delay="2">
+        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1520095972714-909e91b038e5?w=900&auto=format&fit=crop&q=80')"></div>
+        <div class="c-overlay"></div>
+        <div class="c-shine"></div>
+        <div class="c-body">
+          <p class="c-cat">Modernizacja &nbsp;·&nbsp; Teatr</p>
+          <h3 class="c-title">Teatr Muzyczny<br>ROMA</h3>
+          <p class="c-meta"><span>Warszawa</span><span>2014 – 2015</span></p>
+        </div>
+        <div class="c-cta">Zobacz szczegóły</div>
+      </article>
+
+      <!-- Card 3 -->
+      <article class="p-card reveal" data-project="2" data-delay="2">
+        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1486325212027-8081e485255e?w=800&auto=format&fit=crop&q=80')"></div>
+        <div class="c-overlay"></div>
+        <div class="c-shine"></div>
+        <div class="c-body">
+          <p class="c-cat">Architektura publiczna</p>
+          <h3 class="c-title">Projekty<br>użyteczności publicznej</h3>
+          <p class="c-meta"><span>Mazowsze</span><span>2000 – 2024</span></p>
+        </div>
+        <div class="c-cta">Zobacz szczegóły</div>
+      </article>
+
+      <!-- Card 4 -->
+      <article class="p-card reveal" data-project="3" data-delay="3">
+        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=800&auto=format&fit=crop&q=80')"></div>
+        <div class="c-overlay"></div>
+        <div class="c-shine"></div>
+        <div class="c-body">
+          <p class="c-cat">Konserwacja &nbsp;·&nbsp; Adaptacja</p>
+          <h3 class="c-title">Rewitalizacje<br>zabytkowe</h3>
+          <p class="c-meta"><span>Polska</span><span>1999 – 2024</span></p>
+        </div>
+        <div class="c-cta">Zobacz szczegóły</div>
+      </article>
+
+      <!-- Card 5 -->
+      <article class="p-card reveal" data-project="4" data-delay="4">
+        <div class="c-img" style="background-image:url('https://images.unsplash.com/photo-1554435493-93422e8220c8?w=800&auto=format&fit=crop&q=80')"></div>
+        <div class="c-overlay"></div>
+        <div class="c-shine"></div>
+        <div class="c-body">
+          <p class="c-cat">Nadzór &nbsp;·&nbsp; Dokumentacja</p>
+          <h3 class="c-title">Nadzory autorskie<br>i dokumentacja</h3>
+          <p class="c-meta"><span>Polska</span><span>1999 – 2024</span></p>
+        </div>
+        <div class="c-cta">Zobacz szczegóły</div>
+      </article>
+
+    </div>
+  </section>
+
+  <!-- ═══════ MODAL ═══════ -->
+  <div id="backdrop" role="dialog" aria-modal="true">
+    <div class="modal" id="modal">
+      <button class="modal-close" id="modalClose" aria-label="Zamknij">✕</button>
+      <div class="modal-hero">
+        <div class="modal-img" id="modalImg"></div>
+        <div class="modal-img-veil"></div>
+      </div>
+      <div class="modal-body">
+        <p class="modal-eyebrow" id="mEyebrow"></p>
+        <h2 class="modal-title"  id="mTitle"></h2>
+        <p class="modal-subtitle" id="mSub"></p>
+        <p class="modal-desc"    id="mDesc"></p>
+        <div class="modal-facts"  id="mFacts"></div>
+      </div>
+    </div>
+  </div>
+
+  <!-- ═══════ SERVICES ═══════ -->
+  <section id="specjalizacje">
+    <div class="services-header reveal">
+      <p class="section-eyebrow">Specjalizacje</p>
+      <h2 class="section-title">Zakres usług</h2>
+    </div>
+    <div class="services-grid">
+
+      <div class="svc reveal" data-delay="1">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M3 21h18M5 21V9l7-6 7 6v12"/><path d="M9 21v-6h6v6"/>
+        </svg>
+        <h3 class="svc-title">Projekty architektoniczne</h3>
+        <p class="svc-desc">Kompleksowa dokumentacja — od koncepcji po projekt wykonawczy. Budynki kulturalne, użyteczności publicznej i komercyjne.</p>
+      </div>
+
+      <div class="svc reveal" data-delay="2">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <rect x="2" y="7" width="20" height="15" rx="1"/><path d="M16 7V5a2 2 0 00-2-2h-4a2 2 0 00-2 2v2"/><path d="M12 12v4M10 14h4"/>
+        </svg>
+        <h3 class="svc-title">Rewitalizacja zabytków</h3>
+        <p class="svc-desc">Adaptacja historycznych obiektów do współczesnych funkcji przy zachowaniu wartości zabytkowych i konserwatorskich.</p>
+      </div>
+
+      <div class="svc reveal" data-delay="3">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/>
+        </svg>
+        <h3 class="svc-title">Nadzór autorski</h3>
+        <p class="svc-desc">Profesjonalne sprawowanie nadzoru na budowie — gwarancja zgodności realizacji z dokumentacją projektową.</p>
+      </div>
+
+      <div class="svc reveal" data-delay="1">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M14 2H6a2 2 0 00-2 2v16a2 2 0 002 2h12a2 2 0 002-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/><polyline points="10 9 9 9 8 9"/>
+        </svg>
+        <h3 class="svc-title">Dokumentacja techniczna</h3>
+        <p class="svc-desc">Ekspertyzy, inwentaryzacje, dokumentacja powykonawcza. Pełna obsługa formalna wymagana przez prawo budowlane i konserwatorskie.</p>
+      </div>
+
+      <div class="svc reveal" data-delay="2">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <circle cx="12" cy="12" r="3"/><path d="M19.07 4.93a10 10 0 010 14.14M4.93 4.93a10 10 0 000 14.14"/>
+        </svg>
+        <h3 class="svc-title">Projekty branżowe</h3>
+        <p class="svc-desc">Koordynacja instalacji sanitarnych, elektrycznych, wentylacyjnych i akustycznych w ramach jednego biura projektowego.</p>
+      </div>
+
+      <div class="svc reveal" data-delay="3">
+        <svg class="svc-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor">
+          <path d="M17 21v-2a4 4 0 00-4-4H5a4 4 0 00-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M23 21v-2a4 4 0 00-3-3.87M16 3.13a4 4 0 010 7.75"/>
+        </svg>
+        <h3 class="svc-title">Doradztwo i konsultacje</h3>
+        <p class="svc-desc">Opinie architektoniczne, oceny techniczne i doradztwo dla inwestorów publicznych i prywatnych na każdym etapie inwestycji.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- ═══════ HISTORY / TIMELINE ═══════ -->
+  <section id="historia">
+    <div class="history-wrap">
+      <div class="history-left reveal">
+        <p class="section-eyebrow">Historia</p>
+        <h2 class="section-title">Kluczowe kamienie milowe</h2>
+      </div>
+      <ul class="timeline">
+        <li class="tl-item reveal" data-delay="1">
+          <span class="tl-year">1999</span>
+          <div>
+            <p class="tl-title">Założenie pracowni</p>
+            <p class="tl-desc">Jarosław Grzegory zakłada pracownię architektoniczną w Warszawie. Biuro od pierwszego dnia koncentruje się na projektach wymagających szczególnej wrażliwości na historyczny kontekst miejsca.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal" data-delay="2">
+          <span class="tl-year">2005</span>
+          <div>
+            <p class="tl-title">Start projektu Muzeum Chopina</p>
+            <p class="tl-desc">Pracownia otrzymuje zlecenie Narodowego Instytutu Fryderyka Chopina na opracowanie kompleksowej dokumentacji projektowej dla rewitalizacji Zamku Ostrogskich.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal" data-delay="3">
+          <span class="tl-year">2006</span>
+          <div>
+            <p class="tl-title">Projekt budowlany i wykonawczy — Zamek Ostrogskich</p>
+            <p class="tl-desc">Ukończenie wielobranżowej dokumentacji projektowej obejmującej adaptację piwnic, budowę sali koncertowej i przebudowę całego zamku. Projekt przewidywał wzrost powierzchni muzealnej o 90%.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal" data-delay="4">
+          <span class="tl-year">2010</span>
+          <div>
+            <p class="tl-title">Otwarcie Muzeum Fryderyka Chopina</p>
+            <p class="tl-desc">Uroczyste otwarcie zrewitalizowanego muzeum w 200. rocznicę urodzin Chopina. Inwestycja za 81,5 mln PLN, dofinansowana z funduszy unijnych. Ekspozycję multimedialnąprojektowało włoskie studio Migliore + Servetto.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal" data-delay="5">
+          <span class="tl-year">2014</span>
+          <div>
+            <p class="tl-title">Projekt modernizacji Teatru ROMA</p>
+            <p class="tl-desc">Pracownia opracowuje kompleksową dokumentację projektową renowacji wnętrz Teatru Muzycznego ROMA — sali głównej na 999 miejsc, foyer, barów i sanitariatów, wraz z adaptacją dla osób z niepełnosprawnościami.</p>
+          </div>
+        </li>
+        <li class="tl-item reveal">
+          <span class="tl-year">2024</span>
+          <div>
+            <p class="tl-title">25 lat działalności</p>
+            <p class="tl-desc">Pracownia świętuje ćwierćwiecze. Portfolio obejmuje realizacje publiczne, kulturalne i prywatne, a biuro pozostaje aktywnym uczestnikiem rynku architektonicznego w Warszawie i regionie mazowieckim.</p>
+          </div>
+        </li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- ═══════ CONTACT ═══════ -->
+  <section id="kontakt">
+    <div class="contact-wrap">
+      <div class="reveal">
+        <h2 class="contact-title">Porozmawiajmy<br>o Twoim<br><em>projekcie</em></h2>
+        <p class="contact-lead">Zapraszamy do kontaktu we wszystkich sprawach projektowych. Chętnie odpowiemy na pytania i umówimy się na spotkanie konsultacyjne.</p>
+      </div>
+      <div class="contact-details reveal" data-delay="2">
+        <div class="cd">
+          <span class="cd-label">Pracownia</span>
+          <span class="cd-value">Grzegory i Partnerzy Architekci</span>
+        </div>
+        <div class="cd">
+          <span class="cd-label">Właściciel</span>
+          <span class="cd-value">arch. Jarosław Grzegory</span>
+        </div>
+        <div class="cd">
+          <span class="cd-label">Adres</span>
+          <span class="cd-value">ul. Słodowiec 1/19<br>01-708 Warszawa</span>
+        </div>
+        <div class="cd">
+          <span class="cd-label">NIP</span>
+          <span class="cd-value">118-051-76-32</span>
+        </div>
+        <div class="cd">
+          <span class="cd-label">Działalność od</span>
+          <span class="cd-value">1 czerwca 1999 r.</span>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ═══════ FOOTER ═══════ -->
+  <footer>
+    <span class="footer-brand">Grzegory i Partnerzy Architekci</span>
+    <span class="footer-copy">© 2024 Grzegory i Partnerzy. Wszelkie prawa zastrzeżone.</span>
+  </footer>
+
+  <!-- ═══════ SCRIPTS ═══════ -->
+  <script>
+  /* ─── project data ─── */
+  const PROJECTS = [
+    {
+      cat:   'Rewitalizacja · Muzeum',
+      title: 'Muzeum Fryderyka Chopina',
+      sub:   'Zamek Ostrogskich · Warszawa',
+      img:   'https://images.unsplash.com/photo-1473177104440-ffee2f376098?w=1400&auto=format&fit=crop&q=80',
+      desc:  'Jeden z największych i najbardziej prestiżowych projektów rewitalizacyjnych w historii polskiej architektury muzealnej. Pracownia Grzegory i Partnerzy opracowała kompleksową, wielobranżową dokumentację architektoniczną transformacji skromnego muzeum w XVII-wiecznym Zamku Ostrogskich w nowoczesne centrum muzeum-edukacyjne klasy europejskiej.\n\nProjekt objął adaptację historycznych piwnic i dawnych pomieszczeń biblioteki NIFC na rozległe sale wystawowe, zaprojektowanie nowej sali koncertowej, instalację wewnętrznej windy (zapewniającej dostępność dla osób z niepełnosprawnościami) oraz pełne unowocześnienie wszystkich instalacji w zabytkowym obiekcie.\n\nDzięki innowacyjnemu podejściu projektowemu udało się zwiększyć powierzchnię użytkową muzeum o aż 90% — przy jednoczesnym zachowaniu zabytkowego charakteru i wartości historycznych budynku. Muzeum zostało uroczyście otwarte 1 marca 2010 r., w 200. rocznicę urodzin Fryderyka Chopina. Ekspozycję multimedialną zaprojektowało włoskie studio Migliore + Servetto.',
+      facts: [
+        { l: 'Realizacja',        v: '2005 – 2010' },
+        { l: 'Budżet inwestycji', v: '81,5 mln PLN' },
+        { l: 'Wzrost powierzchni',v: '+90%' },
+        { l: 'Zleceniodawca',     v: 'NIFC Warszawa' },
+        { l: 'Dofinansowanie',    v: 'UE + budżet państwa' },
+        { l: 'Otwarcie',          v: '1 marca 2010' },
+      ]
+    },
+    {
+      cat:   'Modernizacja · Teatr',
+      title: 'Teatr Muzyczny ROMA',
+      sub:   'Modernizacja i renowacja wnętrz · Warszawa',
+      img:   'https://images.unsplash.com/photo-1520095972714-909e91b038e5?w=1400&auto=format&fit=crop&q=80',
+      desc:  'Kompleksowa modernizacja wnętrz jednego z najbardziej rozpoznawalnych i najważniejszych teatrów muzycznych w Polsce. Teatr ROMA przy ul. Nowogrodzkiej 49 to ikona warszawskiej sceny muzycznej z widownią na 999 miejsc i bogatą historią.\n\nPracownia opracowała pełną dokumentację projektową obejmującą renowację sali głównej, modernizację foyer, barów, strefy wejściowej oraz sanitariatów. Projekt uwzględniał rygorystyczne wymogi przeciwpożarowe oraz pełną adaptację dla osób z niepełnosprawnościami — bez uszczerbku dla historycznego charakteru obiektu.\n\nRealizacja wymagała szczególnego doświadczenia w zakresie pracy z obiektami o dużej wartości kulturowej, podlegającymi przepisom konserwatorskim. Teatr ROMA jest najczęstszym partnerem pracowni w postępowaniach przetargowych, co świadczy o zaufaniu i wysokiej ocenie jakości świadczonych usług projektowych.',
+      facts: [
+        { l: 'Projekt',           v: '2014' },
+        { l: 'Realizacja',        v: '2015' },
+        { l: 'Pojemność widowni', v: '999 miejsc' },
+        { l: 'Kubatura',          v: '5 650 m³' },
+        { l: 'Zakres',            v: 'Wnętrza + instalacje' },
+        { l: 'Zleceniodawca',     v: 'Teatr Muzyczny ROMA' },
+      ]
+    },
+    {
+      cat:   'Architektura publiczna',
+      title: 'Projekty użyteczności publicznej',
+      sub:   'Realizacje na terenie Mazowsza i całej Polski',
+      img:   'https://images.unsplash.com/photo-1486325212027-8081e485255e?w=1400&auto=format&fit=crop&q=80',
+      desc:  'Przez ponad 25 lat działalności pracownia zrealizowała szereg projektów architektonicznych o charakterze publicznym — od instytucji kultury, przez obiekty edukacyjne i administracyjne, aż po przestrzenie użyteczności zbiorowej.\n\nKażdy projekt jest traktowany indywidualnie, z pełnym poszanowaniem lokalnego kontekstu urbanistycznego, historycznego i społecznego. Pracownia oferuje kompleksową obsługę inwestycji: od opracowania koncepcji przez wielobranżową dokumentację projektową, po nadzór autorski w trakcie realizacji budowlanej.\n\nDoświadczenie zdobyte przy realizacjach na dużą skalę — takich jak muzeum czy teatr — przekłada się bezpośrednio na jakość każdego, nawet mniejszego projektu. Pracownia jest regularnym uczestnikiem postępowań o udzielenie zamówień publicznych w województwie mazowieckim.',
+      facts: [
+        { l: 'Działalność',    v: 'od 1999' },
+        { l: 'Lokalizacja',    v: 'Mazowsze i Polska' },
+        { l: 'Zakres',         v: 'Architektura publiczna' },
+        { l: 'Typ projektów',  v: 'Kultura, edukacja' },
+      ]
+    },
+    {
+      cat:   'Konserwacja · Adaptacja',
+      title: 'Rewitalizacje obiektów zabytkowych',
+      sub:   'Łączenie dziedzictwa z nowoczesną funkcjonalnością',
+      img:   'https://images.unsplash.com/photo-1503387762-592deb58ef4e?w=1400&auto=format&fit=crop&q=80',
+      desc:  'Rewitalizacja obiektów zabytkowych to jedna z kluczowych i najbardziej wyróżniających specjalizacji pracowni. Unikalne kompetencje w tej dziedzinie zostały wypracowane i potwierdzone przy realizacji flagowego projektu — przebudowy Zamku Ostrogskich.\n\nKażdy projekt rewitalizacji wymaga przeprowadzenia dogłębnej analizy historycznej, technicznej i konserwatorskiej, a następnie wypracowania autorskich rozwiązań architektonicznych, które szanują zabytkową substancję budynku, jednocześnie nadając mu nową, w pełni funkcjonalną i współczesną rolę.\n\nPracownia ściśle współpracuje z konserwatorami zabytków, historykami architektury i specjalistami technicznymi, zapewniając najwyższe standardy ochrony dziedzictwa kulturowego i materialnego. Każda decyzja projektowa jest podejmowana ze świadomością odpowiedzialności za zachowanie obiektu dla przyszłych pokoleń.',
+      facts: [
+        { l: 'Specjalizacja', v: 'Obiekty zabytkowe' },
+        { l: 'Współpraca',    v: 'Konserwatorzy zabytków' },
+        { l: 'Zakres',        v: 'Adaptacja + ochrona' },
+        { l: 'Okres',         v: '1999 – 2024' },
+      ]
+    },
+    {
+      cat:   'Nadzór · Dokumentacja',
+      title: 'Nadzory autorskie i dokumentacja',
+      sub:   'Kompletna obsługa procesu inwestycyjno-budowlanego',
+      img:   'https://images.unsplash.com/photo-1554435493-93422e8220c8?w=1400&auto=format&fit=crop&q=80',
+      desc:  'Pracownia oferuje kompleksowe usługi nadzoru autorskiego i dokumentacyjne, stanowiące kluczowy element każdego procesu inwestycyjnego. Nadzór autorski to gwarancja, że budowa przebiega zgodnie z zamysłem projektowym, a ewentualne zmiany techniczne są rozwiązywane w porozumieniu z inwestorem i wykonawcą — bez uszczerbku dla jakości finalnej realizacji.\n\nPoza nadzorem pracownia przygotowuje pełną dokumentację techniczną wymaganą przez polskie prawo budowlane i przepisy konserwatorskie: ekspertyzy, inwentaryzacje budowlane, dokumentacje powykonawcze, a także wszelkie opracowania niezbędne w postępowaniach administracyjnych.\n\nZdobyte przez ćwierćwiecze doświadczenie w pracy z wymagającymi zleceniodawcami publicznymi — w tym instytucjami kultury podlegającymi szczególnym reżimom prawnym — zaowocowało precyzyjnymi i efektywnymi procedurami projektowymi i dokumentacyjnymi.',
+      facts: [
+        { l: 'Usługi',        v: 'Nadzór + dokumentacja' },
+        { l: 'Doświadczenie', v: '25+ lat' },
+        { l: 'Typ',           v: 'Publiczne i prywatne' },
+        { l: 'Standard',      v: 'Prawo budowlane PL' },
+      ]
+    },
+  ];
+
+  /* ─── nav scroll ─── */
+  const nav = document.getElementById('nav');
+  window.addEventListener('scroll', () => {
+    nav.classList.toggle('solid', window.scrollY > 60);
+  }, { passive: true });
+
+
+  /* ─── reveal on scroll ─── */
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach(e => { if (e.isIntersecting) e.target.classList.add('in'); });
+  }, { threshold: 0.08, rootMargin: '0px 0px -40px 0px' });
+  document.querySelectorAll('.reveal').forEach(el => io.observe(el));
+
+  /* ─── mobile nav ─── */
+  const burger    = document.getElementById('burger');
+  const navMobile = document.getElementById('navMobile');
+  function toggleMobile() {
+    burger.classList.toggle('open');
+    navMobile.classList.toggle('open');
+    document.body.style.overflow = navMobile.classList.contains('open') ? 'hidden' : '';
+  }
+  function closeMobile() {
+    burger.classList.remove('open');
+    navMobile.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  /* ─── modal ─── */
+  const backdrop   = document.getElementById('backdrop');
+  const modal      = document.getElementById('modal');
+  const modalClose = document.getElementById('modalClose');
+
+  function openModal(idx) {
+    const p = PROJECTS[idx];
+    document.getElementById('modalImg').style.backgroundImage = `url('${p.img}')`;
+    document.getElementById('mEyebrow').textContent = p.cat;
+    document.getElementById('mTitle').textContent   = p.title;
+    document.getElementById('mSub').textContent     = p.sub;
+
+    // multi-paragraph description
+    document.getElementById('mDesc').innerHTML =
+      p.desc.split('\n\n').map(t => `<p style="margin-bottom:.9rem">${t}</p>`).join('');
+
+    document.getElementById('mFacts').innerHTML =
+      p.facts.map(f => `
+        <div class="fact">
+          <p class="fact-label">${f.l}</p>
+          <p class="fact-value">${f.v}</p>
+        </div>
+      `).join('');
+
+    backdrop.classList.add('open');
+    document.body.style.overflow = 'hidden';
+    modal.scrollTop = 0;
+  }
+
+  function closeModal() {
+    backdrop.classList.remove('open');
+    document.body.style.overflow = '';
+  }
+
+  document.querySelectorAll('.p-card').forEach(card => {
+    card.addEventListener('click', () => openModal(+card.dataset.project));
+  });
+  modalClose.addEventListener('click', closeModal);
+  backdrop.addEventListener('click', e => { if (e.target === backdrop) closeModal(); });
+  document.addEventListener('keydown', e => { if (e.key === 'Escape') closeModal(); });
+  </script>
+</body>
+</html>
